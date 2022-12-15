@@ -361,3 +361,37 @@ for a total of 60 runs (and 60 parallelizable jobs).
 Sometimes you might want to test a coordinated change between something like `osiris` and `rabbitmq-server`.
 In that case, you can clone `osiris` next to `rabbitmq-server`, and add the additional `--override_repository osiris=$PWD/../osiris`
 flag to `bazel` commands in `rabbitmq-server`. RBE still works, and local changes are honored.
+
+## Hot Code Reloading
+
+You can use hot code reloading to quickly iterate on code changes - no need to restart the broker/cluster to check if things work as expected.
+
+1. Start a local RabbitMQ with `-c dbg`:
+```
+# single node
+bazel run -c dbg broker
+
+# cluster
+bazel run -c dbg start-cluster
+```
+
+2. Uncomment `code_reload` section in `erlang_ls.config` and set the hostname to your local name (as used by RabbitMQ nodes). For example:
+```
+code_reload:
+  node: rabbit@mymachine
+```
+and use a text editor with LSP support (pretty much any editor). When you save a file, it will be reloaded by [erlang_ls](https://github.com/erlang-ls/erlang_ls).
+
+Currently `erlang_ls` supports code reload on a single node only. [We opened a PR to add cluster support](https://github.com/erlang-ls/erlang_ls/pull/1413). Once it's merged (hopefully), you will be able to do this:
+```
+code_reload:
+  node: [rabbit-1@mymachine, rabbit-2@mymachine, rabbit-3@mymachine]
+```
+and have your local changes reloaded on all nodes immediately.
+
+Here's a demo of what that looks like (in this case using `neovim` and `ToggleTerm` but you can use it with other editors and ways of calling functions):
+1. Open a terminal with `rabbitmq-diagnostics remote_shell`
+2. Use (neo)vim `autocmd` to automatically run a command in the terminal on buffer save (since reloading on 3 nodes takes a moment, I use an artificial delay before running the function)
+3. When the function is modified to return a new value and the buffer gets saved, a function is called. In this case I specifically use `rabbit_misc:append_rpc_all_nodes` to show that all 3 nodes return the new value.
+
+![code_reload-cluster](https://user-images.githubusercontent.com/9566114/207879390-97e411cd-d0b8-42b4-9795-971680a5ea52.gif)
