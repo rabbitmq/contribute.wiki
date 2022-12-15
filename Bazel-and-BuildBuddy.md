@@ -87,7 +87,7 @@ do it with
 bazel test //deps/rabbit:all
 ```
 
-To build everything in `rabbitmq-server`, run XRef and Dialyzer for every subproject, use
+To build everything in `rabbitmq-server`, use
 
 ``` shell
 # runs ALL RabbitMQ server core test suites
@@ -268,23 +268,23 @@ gmake dialyze
 
 ``` shell
 # Bazel
-bazel build //deps/rabbitmq_shovel:xref
-bazel build //deps/rabbitmq_shovel:dialyze
+bazel test //deps/rabbitmq_shovel:xref
+bazel test //deps/rabbitmq_shovel:dialyze
 ```
 
 ``` shell
 # to skip xref
-bazel build //deps/rabbitmq_shovel:all --test_tag_filters="-xref"
+bazel test //deps/rabbitmq_shovel:all --test_tag_filters="-xref"
 ```
 
 ``` shell
 # to skip Dialyzer
-bazel build //deps/rabbitmq_shovel:all --test_tag_filters="-dialyze"
+bazel test //deps/rabbitmq_shovel:all --test_tag_filters="-dialyze"
 ```
 
 ``` shell
 # to skip both xref and Dialyzer
-bazel build //deps/rabbitmq_shovel:all --test_tag_filters="-xref,-dialyze"
+bazel test //deps/rabbitmq_shovel:all --test_tag_filters="-xref,-dialyze"
 ```
 
 #### Clean
