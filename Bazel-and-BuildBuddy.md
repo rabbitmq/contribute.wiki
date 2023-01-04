@@ -359,8 +359,7 @@ for a total of 60 runs (and 60 parallelizable jobs).
 ## Using Locally Modified Dependencies with Bazel
 
 Sometimes you might want to test a coordinated change between something like `osiris` and `rabbitmq-server`.
-In that case, you can clone `osiris` next to `rabbitmq-server`, and add the additional `--override_repository osiris=$PWD/../osiris`
-flag to `bazel` commands in `rabbitmq-server`. RBE still works, and local changes are honored.
+In that case, you can clone `osiris` next to `rabbitmq-server`, and add the additional `--override_repository rules_erlang~3.8.5~erlang_package~osiris=$PWD/../osiris` flag to `bazel` commands in `rabbitmq-server`. RBE still works, and local changes are honored. Unfortunately at this point the `rules_erlang` version needs to be included in the flag, so you will need to keep this command up to date as we upgrade `rules_erlang`. To get the exact repository name to override, you can `ls bazel-rabbitmq-server/external/` and use the folder/link name as displayed there.
 
 ## Hot Code Reloading
 
