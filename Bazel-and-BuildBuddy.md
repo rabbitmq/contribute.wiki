@@ -317,6 +317,10 @@ When tests are run with with (or without) RBE, the logs can be found under the `
 This directory mirrors the package structure of the repo, so the `backing_queue_SUITE` logs will be found
 in the `bazel-testlogs/deps/rabbit/backing_queue_SUITE` directory.
 
+## A note on the RBE "environment"
+
+The RBE configuration is such that remote execution uses the `pivotalrabbitmq/rabbitmq-server-buildenv:linux-rbe` docker image. The Dockerfile for that image can be found at https://github.com/rabbitmq/rabbitmq-ci/blob/main/docker/rabbitmq-server-buildenv/linux-rbe/Dockerfile. A Hush House pipeline watches that repo and will rebuild the image automatically when it changes. However, that is not enough for the change to propagate to RBE. After the image has been rebuilt, the nightly (also manually triggerable) https://github.com/rabbitmq/rbe-erlang-platform/actions/workflows/rbe_configs_gen.yaml GitHub Actions workflow must see the new image and create a corresponding PR. Only once that PR is merged will RBE pick up the new image.
+
 ## Debugging failures and flakes in CI
 
 By default, bazel does not stream test outputs, and typically there are many different tests running in parallel.
