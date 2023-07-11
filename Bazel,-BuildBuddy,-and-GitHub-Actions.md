@@ -1,5 +1,3 @@
-# Bazel, BuildBuddy & GitHub Actions
-
 ## Overview
 
 Bazel, BuildBuddy & GitHub Actions have replaced Concourse as our primary test suite execution mechanism in 2021.
