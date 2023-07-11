@@ -306,8 +306,15 @@ bazel clean
 bazel build "//:package-generic-unix"
 ```
 
+## Generate Language Server Files
 
-### Using Bazel with RBE
+To generate language server files for `./deps` directories, run
+
+``` shell
+bazel run //tools:symlink_deps_for_erlang_ls
+```
+
+## Using Bazel with RBE
 
 To use Bazel _and_ leverage remote build execution with BuildBuddy, you need to [create a BuildBuddy account](https://app.buildbuddy.io/)
 and fill in the token value in the `user.bazelrc` file.
