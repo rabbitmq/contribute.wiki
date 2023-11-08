@@ -206,7 +206,7 @@ bazel coverage //deps/rabbitmq_mqtt:auth_SUITE -t- --test_sharding_strategy=disa
 genhtml --output genhtml "$(bazel info output_path)/_coverage/_coverage_report.dat"
 open genhtml/index.html
 ```
-where `genhtml` is https://github.com/linux-test-project/lcov/blob/master/bin/genhtml
+where `genhtml` is https://github.com/linux-test-project/lcov/blob/master/bin/genhtml and can be installed with `brew install lcov` on Mac OS.
 
 #### Run a Node from Source with Several Plugins
 
