@@ -191,18 +191,18 @@ bazel test //deps/rabbit:maintenance_mode_SUITE
 bazel run test-node-data //deps/rabbit:maintenance_mode_SUITE
 ```
 
-#### Test coverage
+#### Code coverage
 
 ``` shell
 # erlang.mk
-make -C deps/rabbitmq_mqtt ct-auth t=[v5,limit]:vhost_queue_limit FULL=1 COVER=1
-open deps/rabbitmq_mqtt/logs/index.html
+make -C deps/rabbitmq_amqp1_0 ct FULL=1 COVER=1
+open deps/rabbitmq_amqp1_0/logs/index.html
 ```
 In the browser, click on the test name, then on `Coverage log`.
 
 ``` shell
 # Bazel
-bazel coverage //deps/rabbitmq_mqtt:auth_SUITE -t- --test_sharding_strategy=disabled --test_env FOCUS="-group [v5,limit] -case vhost_queue_limit"
+bazel coverage //deps/rabbitmq_amqp1_0:all -t-
 genhtml --output genhtml "$(bazel info output_path)/_coverage/_coverage_report.dat"
 open genhtml/index.html
 ```
