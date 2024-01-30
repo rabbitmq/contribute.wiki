@@ -409,7 +409,7 @@ code_reload:
 ```
 and use a text editor with LSP support (pretty much any editor). When you save a file, it will be reloaded by [erlang_ls](https://github.com/erlang-ls/erlang_ls).
 
-Currently `erlang_ls` supports code reload on a single node only. [We opened a PR to add cluster support](https://github.com/erlang-ls/erlang_ls/pull/1413). Once it's merged (hopefully), you will be able to do this:
+Starting with `erlang_ls` 0.50.0, you can configure multiple nodes for code reload, so you can develop against a cluster:
 ```
 code_reload:
   node: [rabbit-1@mymachine, rabbit-2@mymachine, rabbit-3@mymachine]
